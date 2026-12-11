@@ -1,0 +1,51 @@
+{
+  "personal_info": {
+    "full_name": "Anoosha naseer",
+    "age": 16,
+    "city": "Karachi",
+    "country": "Pakistan",
+    "languages": ["Urdu", "Sindhi", "English"],
+    "headline": "1st Year Student | AI & Vibe Engineer | Educator | Creative Artist"
+  },
+  "education_and_courses": {
+    "current_education": "1st Year (Intermediate)",
+    "college_name": "Write your college name here",
+    "completed_courses": [
+      {
+        "course_name": "Code AI Fun Lab",
+        "key_skills": ["AI Fundamentals", "Logic Building"]
+      }
+    ]
+  },
+  "work_experience": [
+    {
+      "role": "Home Tutor (Tuition Teacher)",
+      "description": "Experienced in teaching academic subjects to students and helping with homework."
+    },
+    {
+      "role": "Madrasa Teacher",
+      "description": "Experienced in teaching Islamic studies and Quran to students."
+    }
+  ],
+  "skills": {
+    "tech_and_design": [
+      "Vibe Engineering (AI-Assisted Building)",
+      "AI Agent Development",
+      "Canva Graphic Design",
+      "Scratch Programming"
+    ],
+    "arts_and_crafts": [
+      "Mehndi (Henna Art - Traditional & Modern)",
+      "Embroidery (Handwork & Stitching)"
+    ],
+    "soft_skills": [
+      "Teaching & Mentoring",
+      "Communication",
+      "Creativity",
+      "Fast Learner"
+    ]
+  },
+  "achievements_and_projects": [
+    "Write any other past work, certificates, or projects here"
+  ]
+}
