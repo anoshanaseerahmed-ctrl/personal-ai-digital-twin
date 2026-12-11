@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal AI Digital Twin and portfolio website for Anoosha Naseer — 1st Year Student, AI & Vibe Engineer, Educator, and Creative Artist from Karachi, Pakistan.">
+  <title>Anoosha Naseer | Personal AI Digital Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand" aria-label="Anoosha Naseer Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text" id="nav-brand-name">Anoosha Naseer</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="#skills">Skills</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="#ai-assistant">AI Twin</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-sm nav-cta" id="nav-ask-twin">
+          Ask AI Twin
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Data Load Status Banner (shown only on fetch error) -->
+    <div class="container">
+      <div id="data-status-banner" class="status-banner" role="alert" hidden></div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="section hero-section" id="hero" aria-labelledby="hero-name">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-indicator" aria-hidden="true"></span>
+            <span>AI Digital Twin &bull; Online</span>
+          </div>
+          <h1 class="hero-title" id="hero-name">Anoosha Naseer</h1>
+          <p class="hero-headline" id="hero-headline"></p>
+          <p class="hero-summary" id="hero-summary"></p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="hero-chat-btn">
+              Chat with My AI Twin
+            </button>
+            <a href="#projects" class="btn btn-secondary">Explore Projects</a>
+            <a href="#contact" class="btn btn-ghost" id="hero-contact-btn">Contact Me</a>
+          </div>
+
+          <div class="hero-meta" id="hero-meta" aria-label="Quick profile highlights"></div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Digital Twin preview card">
+          <div class="twin-card">
+            <div class="twin-card-header">
+              <div class="twin-avatar" aria-hidden="true">
+                <span class="twin-avatar-ring"></span>
+                <span class="twin-initials" id="twin-initials">AN</span>
+              </div>
+              <div class="twin-card-identity">
+                <h2 class="twin-card-title" id="twin-card-name">Anoosha's AI Twin</h2>
+                <p class="twin-card-subtitle">Grounded in verified profile data</p>
+              </div>
+            </div>
+
+            <div class="twin-card-body">
+              <p class="twin-quote">
+                "Ask me about Anoosha's AI &amp; Vibe Engineering skills, teaching roles, languages, or creative crafts."
+              </p>
+              <div class="twin-preview-prompts" id="hero-prompt-chips">
+                <button type="button" class="chip-btn" data-prompt="Who is Anoosha?">
+                  Who is Anoosha?
+                </button>
+                <button type="button" class="chip-btn" data-prompt="What are your tech and AI skills?">
+                  Tech &amp; AI skills
+                </button>
+                <button type="button" class="chip-btn" data-prompt="Tell me about your teaching experience.">
+                  Teaching experience
+                </button>
+              </div>
+            </div>
+
+            <div class="twin-card-footer">
+              <span class="twin-location" id="twin-card-location"></span>
+              <button type="button" class="text-link-btn" id="hero-open-drawer-btn">
+                Open Assistant &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section class="section" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">01 / Identity</span>
+          <h2 class="section-title" id="about-heading">About Me</h2>
+          <p class="section-subtitle">
+            Academic foundation, spoken languages, and verified learning milestones.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="glass-card reveal" aria-labelledby="about-profile-title">
+            <h3 class="card-title" id="about-profile-title">Personal Profile</h3>
+            <dl class="info-list" id="about-facts-list"></dl>
+            <div class="card-block">
+              <h4 class="mini-heading">Languages Spoken</h4>
+              <div class="badge-group" id="about-languages"></div>
+            </div>
+          </article>
+
+          <article class="glass-card reveal" aria-labelledby="about-education-title">
+            <h3 class="card-title" id="about-education-title">Education &amp; Courses</h3>
+            <div id="about-education-content"></div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="about-ask-twin-btn">
+                Ask AI Twin About My Background
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Skills Section -->
+    <section class="section section-alt" id="skills" aria-labelledby="skills-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 / Capabilities</span>
+          <h2 class="section-title" id="skills-heading">Skills</h2>
+          <p class="section-subtitle">
+            Combining AI engineering and digital design with traditional arts and mentoring.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category" id="skills-filter-bar">
+          <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">
+            All Skills
+          </button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="tech_and_design">
+            Tech &amp; Design
+          </button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="arts_and_crafts">
+            Arts &amp; Crafts
+          </button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="soft_skills">
+            Soft Skills
+          </button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Professional Experience Section -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">03 / Teaching &amp; Mentoring</span>
+          <h2 class="section-title" id="experience-heading">Professional Experience</h2>
+          <p class="section-subtitle">
+            Hands-on experience guiding students in academics and Islamic studies.
+          </p>
+        </div>
+
+        <div class="timeline-grid" id="experience-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. Projects Section -->
+    <section class="section section-alt" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">04 / Milestones &amp; Work</span>
+          <h2 class="section-title" id="projects-heading">Projects &amp; Achievements</h2>
+          <p class="section-subtitle">
+            Verified courses, learning labs, and portfolio items from profile data.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Services Section -->
+    <section class="section" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">05 / How I Can Help</span>
+          <h2 class="section-title" id="services-heading">Services</h2>
+          <p class="section-subtitle">
+            Areas of assistance directly backed by documented skills and teaching experience.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8 (Inline). AI Chat Assistant Section -->
+    <section class="section section-alt" id="ai-assistant" aria-labelledby="assistant-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">06 / Interactive Digital Twin</span>
+          <h2 class="section-title" id="assistant-heading">AI Chat Assistant</h2>
+          <p class="section-subtitle">
+            Chat directly with Anoosha's digital twin. Every answer is grounded strictly in her profile data.
+          </p>
+        </div>
+
+        <div class="assistant-shell glass-card reveal">
+          <div class="assistant-topbar">
+            <div class="assistant-identity">
+              <span class="pulse-indicator" aria-hidden="true"></span>
+              <div>
+                <h3 class="assistant-name">Anoosha AI Digital Twin</h3>
+                <p class="assistant-status">Client-side grounded assistant &bull; Zero API keys</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="inline-clear-chat">
+              Clear Chat
+            </button>
+          </div>
+
+          <div class="chat-messages" id="inline-chat-messages" aria-live="polite" aria-label="Chat conversation"></div>
+
+          <div class="prompt-suggestions" id="inline-prompt-suggestions" aria-label="Suggested questions"></div>
+
+          <form class="chat-form" id="inline-chat-form">
+            <label for="inline-chat-input" class="sr-only">Ask a question about Anoosha</label>
+            <input
+              type="text"
+              id="inline-chat-input"
+              class="chat-input"
+              placeholder="Ask about skills, education, languages, teaching, or crafts..."
+              autocomplete="off"
+              required
+            >
+            <button type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">07 / Connect</span>
+          <h2 class="section-title" id="contact-heading">Contact</h2>
+          <p class="section-subtitle">
+            Reach out for tutoring, creative work, or AI learning collaborations.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="glass-card reveal" aria-labelledby="contact-info-title">
+            <h3 class="card-title" id="contact-info-title">Location &amp; Availability</h3>
+            <div id="contact-details"></div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="contact-ask-twin-btn">
+                Ask AI Twin Before Messaging
+              </button>
+            </div>
+          </article>
+
+          <form class="glass-card contact-form reveal" id="contact-form" novalidate>
+            <h3 class="card-title">Send a Message</h3>
+            <div class="form-group">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email">Your Email</label>
+              <input type="email" id="contact-email" name="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-topic">Topic / Service</label>
+              <select id="contact-topic" name="topic">
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="contact-submit-btn">
+              Send Message
+            </button>
+            <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong id="footer-name">Anoosha Naseer</strong>
+        <span id="footer-location">Karachi, Pakistan</span>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Top</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-note">Powered by structured profile data &bull; Personal AI Digital Twin</p>
+    </div>
+  </footer>
+
+  <!-- Floating AI Chat Widget & Drawer -->
+  <button
+    type="button"
+    class="chat-fab"
+    id="chat-fab"
+    aria-label="Open AI Digital Twin chat"
+    aria-expanded="false"
+    aria-controls="chat-drawer"
+  >
+    <span class="chat-fab-dot" aria-hidden="true"></span>
+    <span>AI Twin</span>
+  </button>
+
+  <aside
+    class="chat-drawer"
+    id="chat-drawer"
+    aria-label="AI Digital Twin floating chat"
+    aria-hidden="true"
+  >
+    <div class="chat-drawer-header">
+      <div class="assistant-identity">
+        <span class="pulse-indicator" aria-hidden="true"></span>
+        <div>
+          <h2 class="drawer-title">Anoosha AI Twin</h2>
+          <p class="drawer-subtitle">Ask anything from profile.json</p>
+        </div>
+      </div>
+      <div class="drawer-controls">
+        <button type="button" class="icon-btn" id="drawer-clear-chat" aria-label="Clear chat history" title="Clear chat">
+          Clear
+        </button>
+        <button type="button" class="icon-btn" id="drawer-close-btn" aria-label="Close AI chat drawer" title="Close">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-messages drawer-messages" id="drawer-chat-messages" aria-live="polite"></div>
+
+    <div class="prompt-suggestions drawer-suggestions" id="drawer-prompt-suggestions"></div>
+
+    <form class="chat-form drawer-form" id="drawer-chat-form">
+      <label for="drawer-chat-input" class="sr-only">Message AI Twin</label>
+      <input
+        type="text"
+        id="drawer-chat-input"
+        class="chat-input"
+        placeholder="Ask Anoosha's AI Twin..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
